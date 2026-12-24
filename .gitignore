@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+storage/uploads/
+storage/complaints.json
+
+# Credentials, private records and local backup artifacts
+.env.*
+!.env.example
+/storage/
+/Sarkar-*-backup-*/
+*.pem
+*.key
+*.p12
+*.pfx
+*.log

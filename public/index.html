@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SARKAR SUNO AI — Smart City Accountability System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/portal-polish.css" />
+  </head>
+  <body class="portal-themed citizen-portal">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="#home" class="brand" data-nav="home">
+          <div class="brand-icon" aria-hidden="true">SS</div>
+          <div>
+            <div class="brand-title">SARKAR SUNO AI</div>
+            <div class="brand-sub">Smart City Accountability • Karachi</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Citizen Navigation">
+          <button type="button" class="nav-btn active" data-nav="home">Home</button>
+          <button type="button" class="nav-btn" data-nav="report">Shikayat Karo</button>
+          <button type="button" class="nav-btn" data-nav="track">Meri Shikayat</button>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/citizen-login" class="officer-link" id="portalAccountLink">👤 Sign in</a>
+          <button class="theme-toggle hidden" id="portalLogout" type="button" hidden>Sign out</button>
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            🌙 Dark
+          </button>
+          <a href="/officer" class="officer-link" title="Separate Officer Admin Dashboard">
+            🏛 Authority Portal
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div id="apiBanner" class="api-banner hidden">
+      <div class="api-banner-inner">
+        <span>
+          <strong>Gemini AI note:</strong> Live photo analysis ke liye
+          <code>.env</code> file mein <code>GEMINI_API_KEY</code> add karke server restart karein.
+          Baqi app (complaint submit, map, tracking, officer demo) bina key ke bhi kaam karta hai.
+        </span>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- ═══════════════ SCREEN 1: HOME ═══════════════ -->
+      <section id="screen-home">
+        <div class="hero">
+          <span class="hero-eyebrow">Saylani Hackathon • AI-Powered Civic App</span>
+          <h1>SARKAR SUNO</h1>
+          <p class="hero-tagline">Photo kheecho. Shikayat bhejo. Dekho kaam hua ya nahi.</p>
+          <p class="hero-sub">
+            Don't just report problems. Verify their solutions. Karachi mein kachra,
+            ubalta gutter, band street light, ya tooti road ki photo upload karein —
+            Gemini AI department aur tafseel suggest karega, aur kaam ke baad
+            before/after photo saboot milega.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-nav="report">
+              📸 Shikayat Karo
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" data-nav="track">
+              📋 Meri Shikayat Dekho
+            </button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Masla Kya Hai? (Choose Category)</h2>
+            <p>Neeche kisi bhi button par tap karke foran shikayat shuru karein.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <button type="button" class="cat-card" data-start-category="Kachra">
+            <span class="cat-icon" aria-hidden="true">🗑️</span>
+            <span class="cat-title">Kachra</span>
+            <span class="cat-desc">Gali ya road par jama kachra aur safai • SSWMB</span>
+          </button>
+
+          <button type="button" class="cat-card" data-start-category="Paani / Gutter">
+            <span class="cat-icon" aria-hidden="true">💧</span>
+            <span class="cat-title">Paani / Gutter</span>
+            <span class="cat-desc">Ubalta gutter, sewerage, paani leakage • KWSC</span>
+          </button>
+
+          <button type="button" class="cat-card" data-start-category="Street Light">
+            <span class="cat-icon" aria-hidden="true">💡</span>
+            <span class="cat-title">Street Light</span>
+            <span class="cat-desc">Band ya kharab street lights, andheri gali • KMC</span>
+          </button>
+
+          <button type="button" class="cat-card" data-start-category="Road Tooti Hai">
+            <span class="cat-icon" aria-hidden="true">🛣️</span>
+            <span class="cat-title">Road Tooti Hai</span>
+            <span class="cat-desc">Gaddhe, tooti sarak aur repair work • KMC Works</span>
+          </button>
+        </div>
+
+        <!-- Simple stats strip -->
+        <div class="stats-row" id="homeStats">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Complaints</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statProgress">0</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statResolved">0</div>
+            <div class="stat-label">Resolved (Check Now)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statVerified">0</div>
+            <div class="stat-label">Verified / Ho Gaya</div>
+          </div>
+        </div>
+
+        <!-- How it works (PDF 4 simple steps) -->
+        <div class="steps-strip">
+          <div class="step-box">
+            <span class="step-num">1</span>
+            <h4>Photo Kheecho</h4>
+            <p>Mobile camera ya gallery se maslay ki saaf photo lagayein.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">2</span>
+            <h4>AI Madad Karega</h4>
+            <p>Gemini AI category, urgency aur tafseel suggest karta hai.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">3</span>
+            <h4>Officer Kaam Karega</h4>
+            <p>Unique ID (#102) milta hai; officer safai ke baad photo dalta hai.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">4</span>
+            <h4>Aap Confirm Karein</h4>
+            <p>Before/After photo dekh kar Confirm ya Reopen karein.</p>
+          </div>
+        </div>
+
+        <!-- Public Map + Heatmap (no phone numbers shown!) -->
+        <div class="card map-card">
+          <div class="map-toolbar">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">Karachi Live Complaint Map</h2>
+              <p class="muted-text" style="margin:2px 0 0;">
+                Public map par koi personal phone number nahi dikhaya jata.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Karachi%2C%20Pakistan" target="_blank" rel="noopener noreferrer">Google Maps &#8599;</a>
+              <button type="button" id="heatmapToggle" class="btn btn-outline btn-sm">
+                🔥 Heatmap: OFF
+              </button>
+              <button type="button" class="btn btn-soft btn-sm" data-nav="track">
+                Sab Complaints →
+              </button>
+            </div>
+          </div>
+          <div id="homeMap" class="map-frame"></div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Pending</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>In Progress</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#4f46e5"></span>Resolved</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#0e7a5f"></span>Verified</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Reopened</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ SCREEN 2: SHIKAYAT KARO ═══════════════ -->
+      <section id="screen-report" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2>Shikayat Karo (New Complaint)</h2>
+            <p>Photo upload karein, AI suggestion check karein, location dein aur BHEJO dabayein.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-nav="home">← Home</button>
+        </div>
+
+        <form id="reportForm" class="form-layout">
+          <div class="card form-stack">
+            <!-- Step 1: Photo + AI Analyze -->
+            <div class="field">
+              <span class="field-label">1. Maslay ki Photo (Camera / Upload)</span>
+              <label class="upload-box" id="photoDropZone">
+                <input
+                  id="beforePhotoInput"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  hidden
+                />
+                <div id="photoUploadText">
+                  <div style="font-size:1.6rem;">📷</div>
+                  <strong>Photo kheenchein ya file select karein</strong>
+                  <div class="field-hint">JPG, PNG, ya WEBP (max 10 MB)</div>
+                </div>
+                <img id="beforePhotoPreview" class="upload-preview hidden" alt="Uploaded problem preview" />
+              </label>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <button type="button" id="aiAnalyzeBtn" class="btn btn-soft btn-sm">
+                  ✨ Gemini AI se Auto-Fill Karein
+                </button>
+                <button type="button" id="removePhotoBtn" class="btn btn-outline btn-sm hidden">
+                  Photo Hatayein
+                </button>
+              </div>
+              <div id="aiResultBox" class="alert alert-ai hidden"></div>
+            </div>
+
+            <!-- Step 2: Category -->
+            <div class="field">
+              <span class="field-label">2. Category (AI galat ho to manually change karein)</span>
+              <div class="cat-select-grid" id="categoryPicker">
+                <button type="button" class="cat-pick active" data-cat="Kachra">🗑️ Kachra</button>
+                <button type="button" class="cat-pick" data-cat="Paani / Gutter">💧 Paani / Gutter</button>
+                <button type="button" class="cat-pick" data-cat="Street Light">💡 Street Light</button>
+                <button type="button" class="cat-pick" data-cat="Road Tooti Hai">🛣️ Road Tooti Hai</button>
+              </div>
+              <input type="hidden" id="selectedCategory" value="Kachra" />
+            </div>
+
+            <!-- Description -->
+            <div class="field">
+              <label for="reportDesc">3. Maslay ki Tafseel (Description)</label>
+              <textarea
+                id="reportDesc"
+                rows="3"
+                placeholder="Misal: Gali ke kone par kachray ka bada dher jama hai, aana jaana mushkil hai..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Priority -->
+            <div class="field">
+              <label for="reportPriority">Estimated Urgency (Priority)</label>
+              <select id="reportPriority">
+                <option value="High">High — Fori khatra / bara masla</option>
+                <option value="Medium" selected>Medium — Aam masla</option>
+                <option value="Low">Low — Chhota masla</option>
+              </select>
+              <span class="field-hint">Final priority decision officer leta hai.</span>
+            </div>
+          </div>
+
+          <div class="card form-stack">
+            <!-- Location -->
+            <div class="field">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <label for="reportArea">4. Area / Ilaka</label>
+                <button type="button" id="gpsBtn" class="btn btn-soft btn-sm">
+                  📍 Mera GPS Lo
+                </button>
+              </div>
+              <select id="reportArea"></select>
+              <button type="button" id="reportGoogleMaps" class="btn btn-outline btn-sm">Open selected location in Google Maps &#8599;</button>
+              <div class="grid-2" style="margin-top:6px;">
+                <div class="field">
+                  <label for="reportLat" class="field-hint">Latitude (manual correction)</label>
+                  <input id="reportLat" type="number" step="0.0001" required />
+                </div>
+                <div class="field">
+                  <label for="reportLng" class="field-hint">Longitude (manual correction)</label>
+                  <input id="reportLng" type="number" step="0.0001" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Duplicate Detection Warning -->
+            <div id="duplicateAlert" class="alert alert-warn hidden"></div>
+
+            <!-- Citizen Details (private) -->
+            <div class="field">
+              <label for="citizenName">5. Aapka Naam</label>
+              <input id="citizenName" type="text" placeholder="Misal: Ahmed Khan" required />
+            </div>
+
+            <div class="field">
+              <label for="citizenPhone">6. Mobile Number</label>
+              <input id="citizenPhone" type="tel" placeholder="Misal: 0300-1234567" required />
+              <span class="field-hint">🔒 Aapka number public map par kabhi nahi dikhaya jata.</span>
+            </div>
+
+            <button type="submit" id="submitReportBtn" class="btn btn-primary btn-lg" style="width:100%;">
+              BHEJO (Submit Complaint)
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ═══════════════ SCREEN 3: MERI SHIKAYAT ═══════════════ -->
+      <section id="screen-track" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2>Meri Shikayat (Track &amp; Verify)</h2>
+            <p>Status dekhein, Before/After photos compare karein, aur Confirm ya Reopen karein.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-nav="report">
+            + Nayi Shikayat
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="trackSearch"
+            placeholder="Search ID (e.g. #102), area (PIB Colony), ya masla..."
+          />
+          <div class="filter-pills" id="statusFilterPills">
+            <button type="button" class="filter-pill active" data-status="All">All</button>
+            <button type="button" class="filter-pill" data-status="Pending">Pending</button>
+            <button type="button" class="filter-pill" data-status="In Progress">In Progress</button>
+            <button type="button" class="filter-pill" data-status="Resolved">Resolved</button>
+            <button type="button" class="filter-pill" data-status="Verified">Verified</button>
+            <button type="button" class="filter-pill" data-status="Reopened">Reopened</button>
+          </div>
+        </div>
+
+        <div id="complaintList" class="complaint-list">
+          <p class="muted-text">Complaints load ho rahi hain...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Success Modal after submitting complaint -->
+    <div id="successModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="success-icon">✓</div>
+        <h2 style="margin:0 0 6px;">Shikayat Register Ho Gayi!</h2>
+        <p class="muted-text" style="margin:0 0 12px;">Aapka unique complaint number hai:</p>
+        <div id="successId" style="font-size:2.1rem; font-weight:800; color:var(--primary-text); margin-bottom:10px;">
+          #103
+        </div>
+        <p id="successNote" class="muted-text" style="margin:0 0 18px;"></p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" id="viewSubmittedBtn" class="btn btn-primary">
+            Meri Shikayat Dekhein
+          </button>
+          <button type="button" id="closeSuccessBtn" class="btn btn-outline">
+            Band Karein
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span><strong>SARKAR SUNO AI</strong> — Don't just report problems. Verify their solutions.</span>
+      <span>Hackathon Prototype • Simulated Government Dashboard (<a href="/officer">/officer</a>)</span>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="/app.js" type="module"></script>
+    <script type="module" src="/portal-session.js"></script>
+  <script src="/google-maps-embed.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Officer Dashboard (Demo) — SARKAR SUNO AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/portal-polish.css" />
+  </head>
+  <body class="portal-themed authority-portal">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/officer" class="brand">
+          <div class="brand-icon" aria-hidden="true">🏛</div>
+          <div>
+            <div class="brand-title">Officer Dashboard</div>
+            <div class="brand-sub">Simulated Admin View • SARKAR SUNO AI</div>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            🌙 Dark
+          </button>
+          <a href="/citizen" class="officer-link">← Citizen App</a>
+          <button class="theme-toggle" id="portalLogout" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="api-banner">
+      <div class="api-banner-inner" style="background:var(--primary-soft); color:var(--primary-text); border-color:var(--border-strong);">
+        <span>
+          <strong>Hackathon Demo Route (<code>/officer</code>):</strong>
+          Ye view teen citizen screens se alag admin route hai. Actual government integration future partnership par depend karegi.
+        </span>
+      </div>
+    </div>
+
+    <main class="container container-wide">
+      <div class="stats-row" id="adminStats">
+        <div class="stat-card">
+          <div class="stat-value" id="admTotal">0</div>
+          <div class="stat-label">Total Queue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="admPending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="admProgress">0</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="admResolved">0</div>
+          <div class="stat-label">Awaiting Citizen Check</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="admVerified">0</div>
+          <div class="stat-label">Verified / Reopened</div>
+        </div>
+      </div>
+
+      <div class="officer-grid">
+        <!-- Left: Queue Table + Map -->
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <section class="card">
+            <div class="section-head" style="margin-top:0;">
+              <div>
+                <h2 style="font-size:1.1rem;">Complaint Queue</h2>
+                <p>Kisi bhi row par click karke officer assign aur resolution photo upload karein.</p>
+              </div>
+              <select id="admStatusFilter" style="width:auto;">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Verified">Verified</option>
+                <option value="Reopened">Reopened</option>
+              </select>
+            </div>
+
+            <div class="queue-table-wrap">
+              <table class="queue-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Area</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Officer</th>
+                  </tr>
+                </thead>
+                <tbody id="queueBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card map-card" style="margin-top:0;">
+            <div class="map-toolbar">
+              <h3 style="margin:0; font-size:1rem;">Admin Area Map</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;"><a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Karachi%2C%20Pakistan" target="_blank" rel="noopener noreferrer">Google Maps &#8599;</a>
+              <button type="button" id="admHeatmapBtn" class="btn btn-outline btn-sm">
+                🔥 Heatmap: OFF
+              </button>
+            </div>
+            </div><div id="officerMap" class="map-frame" style="height:290px;"></div>
+          </section>
+        </div>
+
+        <!-- Right: Selected Complaint Inspector & Actions -->
+        <section class="card" id="inspectorCard">
+          <div id="inspectorEmpty">
+            <h3 style="margin:0 0 6px;">Select a Complaint</h3>
+            <p class="muted-text" style="margin:0;">
+              Left table se koi bhi complaint select karein — status change, officer assignment,
+              after-photo upload aur Gemini AI Before/After comparison yahan se hoga.
+            </p>
+          </div>
+
+          <div id="inspectorContent" class="hidden form-stack">
+            <div class="complaint-head">
+              <div>
+                <div class="complaint-id" id="insTitle">#102 • Kachra</div>
+                <div class="complaint-meta" id="insMeta"></div>
+              </div>
+              <span id="insStatusBadge" class="badge"></span>
+            </div>
+
+            <p id="insDesc" class="complaint-desc" style="margin:0;"></p>
+            <div class="alert" style="font-size:0.81rem;">
+              <strong>Citizen Contact (Officer Only):</strong>
+              <span id="insCitizen"></span>
+            </div>
+
+            <div class="photos-grid" style="margin:0;">
+              <div class="photo-slot">
+                <img id="insBeforeImg" alt="Before photo" class="hidden" />
+                <div id="insBeforeEmpty" class="photo-empty">No Before photo</div>
+                <div class="photo-caption">BEFORE Photo</div>
+              </div>
+              <div class="photo-slot">
+                <img id="insAfterImg" alt="After photo" class="hidden" />
+                <div id="insAfterEmpty" class="photo-empty">No After photo yet</div>
+                <div class="photo-caption">AFTER Evidence</div>
+              </div>
+            </div>
+
+            <div id="insAiBox" class="ai-verdict hidden"></div>
+
+            <form id="officerActionForm" class="form-stack">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="insStatus">Status</label>
+                  <select id="insStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Verified">Verified</option>
+                    <option value="Reopened">Reopened</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="insPriority">Priority (Officer Final)</label>
+                  <select id="insPriority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="insOfficer">Assigned Officer</label>
+                <input
+                  id="insOfficer"
+                  type="text"
+                  placeholder="e.g. Tariq Mahmood (SSWMB)"
+                />
+              </div>
+
+              <div class="field">
+                <label for="insAfterFile">Upload Resolution ("After") Photo</label>
+                <input id="insAfterFile" type="file" accept="image/*" />
+              </div>
+
+              <div class="field">
+                <label for="insNote">Update Note (optional)</label>
+                <input
+                  id="insNote"
+                  type="text"
+                  placeholder="e.g. Safai team ne area saaf kar diya."
+                />
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" id="saveOfficerBtn" class="btn btn-primary" style="flex:1;">
+                  Save Update
+                </button>
+                <button type="button" id="aiCompareBtn" class="btn btn-soft">
+                  ✨ AI Compare
+                </button>
+                <button type="button" id="deleteBtn" class="btn btn-danger btn-sm">
+                  Delete
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="/officer.js" type="module"></script>
+    <script type="module" src="/portal-session.js"></script>
+  <script src="/google-maps-embed.js" defer></script>
+  </body>
+</html>

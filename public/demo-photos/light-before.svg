@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Before photo: dark unlit street light">
+  <rect width="640" height="400" fill="#0f172a"/>
+  <rect x="0" y="280" width="640" height="120" fill="#1e293b"/>
+  <rect x="300" y="76" width="12" height="214" fill="#475569"/>
+  <path d="M306 86 Q345 72 396 86" stroke="#475569" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="382" y="82" width="38" height="16" rx="5" fill="#64748b"/>
+  <circle cx="401" cy="100" r="8" fill="#334155"/>
+  <rect x="24" y="24" width="212" height="36" rx="18" fill="#dc2626"/>
+  <text x="130" y="47" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">BEFORE • LIGHT OFF</text>
+  <rect x="24" y="346" width="248" height="32" rx="8" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="38" y="367" font-family="Arial, sans-serif" font-size="13" fill="#f8fafc">Demo Illustration — Gulshan 13D</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="After photo: working street light">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#fde047" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="#132238"/>
+  <polygon points="392,98 200,400 600,400" fill="url(#glow)"/>
+  <rect x="0" y="280" width="640" height="120" fill="#273549"/>
+  <ellipse cx="401" cy="316" rx="145" ry="30" fill="#fef08a" opacity="0.28"/>
+  <rect x="300" y="76" width="12" height="214" fill="#64748b"/>
+  <path d="M306 86 Q345 72 396 86" stroke="#64748b" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="382" y="82" width="38" height="16" rx="5" fill="#94a3b8"/>
+  <circle cx="401" cy="100" r="10" fill="#fef9c3"/>
+  <circle cx="566" cy="48" r="24" fill="#0e7a5f"/>
+  <path d="M556 48 L563 55 L578 40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="24" width="212" height="36" rx="18" fill="#0e7a5f"/>
+  <text x="130" y="47" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AFTER • LIGHT ON</text>
+  <rect x="24" y="346" width="248" height="32" rx="8" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="38" y="367" font-family="Arial, sans-serif" font-size="13" fill="#f8fafc">Demo Illustration — Gulshan 13D</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Before photo: garbage pile in street">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbe7e4"/>
+      <stop offset="100%" stop-color="#f2f6f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <rect x="0" y="250" width="640" height="150" fill="#cbd5d2"/>
+  <rect x="30" y="80" width="170" height="175" rx="6" fill="#e5ecea" stroke="#b6c6c1" stroke-width="2"/>
+  <rect x="55" y="110" width="42" height="50" rx="4" fill="#9fb2ac"/>
+  <rect x="125" y="110" width="42" height="50" rx="4" fill="#9fb2ac"/>
+  <rect x="440" y="95" width="170" height="160" rx="6" fill="#e1e8e6" stroke="#b6c6c1" stroke-width="2"/>
+  <rect x="470" y="128" width="40" height="45" rx="4" fill="#9fb2ac"/>
+  <rect x="535" y="128" width="40" height="45" rx="4" fill="#9fb2ac"/>
+  <ellipse cx="320" cy="305" rx="145" ry="42" fill="#8b9995" opacity="0.35"/>
+  <path d="M195 305 Q225 220 295 235 Q340 198 395 232 Q445 245 452 305 Z" fill="#6b7280"/>
+  <circle cx="260" cy="285" r="24" fill="#4b5563"/>
+  <circle cx="325" cy="272" r="28" fill="#9ca3af"/>
+  <circle cx="385" cy="292" r="22" fill="#52525b"/>
+  <path d="M235 298 L255 270 L280 302 Z" fill="#d97706"/>
+  <path d="M350 304 L368 274 L390 304 Z" fill="#10b981"/>
+  <rect x="295" y="294" width="38" height="16" rx="3" fill="#ef4444" transform="rotate(-12 314 302)"/>
+  <rect x="24" y="24" width="150" height="36" rx="18" fill="#dc2626"/>
+  <text x="99" y="47" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">BEFORE • KACHRA</text>
+  <rect x="24" y="346" width="248" height="32" rx="8" fill="#112420" fill-opacity="0.8"/>
+  <text x="38" y="367" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Demo Illustration — PIB Colony</text>
+</svg>

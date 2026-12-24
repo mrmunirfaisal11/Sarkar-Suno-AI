@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Before photo: broken road pothole">
+  <rect width="640" height="400" fill="#dfe8e6"/>
+  <polygon points="0,400 180,145 460,145 640,400" fill="#64748b"/>
+  <line x1="320" y1="158" x2="320" y2="215" stroke="#f8fafc" stroke-width="6" stroke-dasharray="16 14"/>
+  <polygon points="215,286 270,248 365,252 428,288 395,336 275,342 208,312" fill="#334155" stroke="#1e293b" stroke-width="4"/>
+  <polygon points="238,295 280,268 356,272 400,295 372,324 282,328" fill="#1e293b"/>
+  <path d="M208 312 L170 330 M428 288 L468 278 M365 252 L390 228" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <rect x="24" y="24" width="212" height="36" rx="18" fill="#dc2626"/>
+  <text x="130" y="47" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">BEFORE • ROAD TOOTI</text>
+  <rect x="24" y="346" width="216" height="32" rx="8" fill="#112420" fill-opacity="0.8"/>
+  <text x="38" y="367" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Demo Illustration — Saddar</text>
+</svg>
